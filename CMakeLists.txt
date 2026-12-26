@@ -1,26 +1,26 @@
-# test-clipforge: the eight Clipforge test suites.
-# The program lives in a SIBLING repository (src-clipforge); the documentation in another sibling
-# (doc-clipforge). Nothing is nested; override the paths with the cache variables.
+# test_Clipforge: the eight Clipforge test suites.
+# The program lives in a SIBLING repository (src_Clipforge); the documentation in another sibling
+# (doc_Clipforge). Nothing is nested; override the paths with the cache variables.
 #
-#   git -C ../src-clipforge submodule update --init        (src-vulkan-canvas-engine, src-vulkan-font-engine; GUI only)
-#   cmake -S test-clipforge -B build -G Ninja && cmake --build build && ctest --test-dir build
-#   (add -DCLIPFORGE_RECORDER_DIR=/path/to/src-audio-recorder to also build the built-in engine and the GUI)
+#   git -C ../src_Clipforge submodule update --init        (src_VkCanvasLbLaw, src_VulkanFontEngine; GUI only)
+#   cmake -S test_Clipforge -B build -G Ninja && cmake --build build && ctest --test-dir build
+#   (add -DCLIPFORGE_RECORDER_DIR=/path/to/src_AudioRecorder to also build the built-in engine and the GUI)
 cmake_minimum_required(VERSION 3.22)
 project(clipforge_tests LANGUAGES C CXX)
 
-set(CF_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-clipforge" CACHE PATH
-    "Path of the Clipforge repository (src-clipforge)")
-set(CF_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-clipforge" CACHE PATH
-    "Path of the Clipforge documentation repository (doc-clipforge)")
+set(CF_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_Clipforge" CACHE PATH
+    "Path of the Clipforge repository (src_Clipforge)")
+set(CF_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_Clipforge" CACHE PATH
+    "Path of the Clipforge documentation repository (doc_Clipforge)")
 get_filename_component(CF_SRC_DIR "${CF_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(CF_DOC_DIR "${CF_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${CF_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${CF_SRC_DIR}/core")
   message(FATAL_ERROR
-    "test-clipforge: the program (src-clipforge) was not found at '${CF_SRC_DIR}'.\n"
-    "Clone/place src-clipforge next to test-clipforge, or pass -DCF_SRC_DIR=/path/to/src-clipforge.")
+    "test_Clipforge: the program (src_Clipforge) was not found at '${CF_SRC_DIR}'.\n"
+    "Clone/place src_Clipforge next to test_Clipforge, or pass -DCF_SRC_DIR=/path/to/src_Clipforge.")
 endif()
 if(NOT EXISTS "${CF_DOC_DIR}/manual")
-  message(WARNING "test-clipforge: doc-clipforge not found at '${CF_DOC_DIR}' (the tests do not need it).")
+  message(WARNING "test_Clipforge: doc_Clipforge not found at '${CF_DOC_DIR}' (the tests do not need it).")
 endif()
 
 if(NOT CMAKE_BUILD_TYPE)
@@ -31,7 +31,7 @@ endif()
 # clipforge and (with the recorder + framework present) clipforge-gui. It sets CMAKE_CXX_STANDARD 17.
 add_subdirectory("${CF_SRC_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/program")
 
-# Developer tools (moved out of src-clipforge): the command line, the stub engine and the analyzer.
+# Developer tools (moved out of src_Clipforge): the command line, the stub engine and the analyzer.
 add_executable(cf_analyze tools/cf_analyze.cc)
 target_link_libraries(cf_analyze PRIVATE cf_core)
 
@@ -47,7 +47,7 @@ endif()
 target_compile_definitions(clipforge PRIVATE CF_DATA_DIR="${CF_INSTALL_DATA_DIR}")
 install(TARGETS clipforge clipforge_stub_engine cf_analyze RUNTIME DESTINATION bin)
 set(TESTS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests")
-set(CF_DATA "${CF_SRC_DIR}")   # profiles/ and templates/ ship with src-clipforge
+set(CF_DATA "${CF_SRC_DIR}")   # profiles/ and templates/ ship with src_Clipforge
 
 enable_testing()
 

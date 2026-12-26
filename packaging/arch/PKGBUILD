@@ -1,8 +1,8 @@
 # Clipforge, Arch package. Builds from the local checkout; audio_recorder (the built-in engine and the
-# Vulkan framework) is taken from CLIPFORGE_RECORDER_DIR or ../src-audio-recorder.
-# The command line lives in test-clipforge (the top-level build); the program in src-clipforge.
-#   CLIPFORGE_LOCAL_SRC=/path/to/src-clipforge CLIPFORGE_TEST_DIR=/path/to/test-clipforge \
-#   CLIPFORGE_RECORDER_DIR=/path/to/src-audio-recorder makepkg -f
+# Vulkan framework) is taken from CLIPFORGE_RECORDER_DIR or ../src_AudioRecorder.
+# The command line lives in test_Clipforge (the top-level build); the program in src_Clipforge.
+#   CLIPFORGE_LOCAL_SRC=/path/to/src_Clipforge CLIPFORGE_TEST_DIR=/path/to/test_Clipforge \
+#   CLIPFORGE_RECORDER_DIR=/path/to/src_AudioRecorder makepkg -f
 pkgname=clipforge
 pkgver=0.1.0
 pkgrel=1
@@ -17,8 +17,8 @@ sha256sums=('SKIP')
 
 build() {
     local src="${CLIPFORGE_LOCAL_SRC:?set CLIPFORGE_LOCAL_SRC to the clipforge checkout}"
-    cmake -S "${CLIPFORGE_TEST_DIR:-$src/../test-clipforge}" -B build -DCF_SRC_DIR="$src" -G Ninja -DCMAKE_BUILD_TYPE=Release \
-        -DCLIPFORGE_RECORDER_DIR="${CLIPFORGE_RECORDER_DIR:-$src/../src-audio-recorder}" \
+    cmake -S "${CLIPFORGE_TEST_DIR:-$src/../test_Clipforge}" -B build -DCF_SRC_DIR="$src" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DCLIPFORGE_RECORDER_DIR="${CLIPFORGE_RECORDER_DIR:-$src/../src_AudioRecorder}" \
         -DCF_INSTALL_DATA_DIR=/opt/clipforge -DAPP_SHELL_STATE_HOME=.clipforge
     cmake --build build --target clipforge clipforge-stub-engine clipforge_gui
 }

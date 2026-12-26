@@ -29,7 +29,23 @@ endif()
 
 # The program is built as a subproject: cf_core, cf_engine, cf_app, cf_analyze, clipforge-stub-engine,
 # clipforge and (with the recorder + framework present) clipforge-gui. It sets CMAKE_CXX_STANDARD 17.
-add_subdirectory("${CF_SRC_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/clipforge")
+add_subdirectory("${CF_SRC_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/program")
+
+# Developer tools (moved out of src-clipforge): the command line, the stub engine and the analyzer.
+add_executable(cf_analyze tools/cf_analyze.cc)
+target_link_libraries(cf_analyze PRIVATE cf_core)
+
+add_executable(clipforge_stub_engine tools/stub_engine.cc)
+target_link_libraries(clipforge_stub_engine PRIVATE cf_engine)
+set_target_properties(clipforge_stub_engine PROPERTIES OUTPUT_NAME clipforge-stub-engine)
+
+add_executable(clipforge tools/clipforge_cli.cc)
+target_link_libraries(clipforge PRIVATE cf_engine)
+if(NOT CF_INSTALL_DATA_DIR)
+    set(CF_INSTALL_DATA_DIR "${CF_SRC_DIR}")
+endif()
+target_compile_definitions(clipforge PRIVATE CF_DATA_DIR="${CF_INSTALL_DATA_DIR}")
+install(TARGETS clipforge clipforge_stub_engine cf_analyze RUNTIME DESTINATION bin)
 set(TESTS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tests")
 set(CF_DATA "${CF_SRC_DIR}")   # profiles/ and templates/ ship with src-clipforge
 

@@ -1,0 +1,33 @@
+# Clipforge, Arch package. Builds from the local checkout; audio_recorder (the built-in engine and the
+# Vulkan framework) is taken from CLIPFORGE_RECORDER_DIR or ../src-audio-recorder.
+#   CLIPFORGE_LOCAL_SRC=/path/to/clipforge CLIPFORGE_RECORDER_DIR=/path/to/src-audio-recorder makepkg -f
+pkgname=clipforge
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Offline multi-take audio clip recorder, cataloguer and exporter'
+arch=('x86_64')
+license=('AGPL3')
+depends=('sqlite' 'libzip' 'libsoxr' 'vulkan-icd-loader' 'wayland' 'libxkbcommon' 'gcc-libs')
+makedepends=('cmake' 'ninja' 'nlohmann-json' 'vulkan-headers' 'wayland-protocols')
+options=('!lto' '!debug')
+source=('clipforge.desktop')
+sha256sums=('SKIP')
+
+build() {
+    local src="${CLIPFORGE_LOCAL_SRC:?set CLIPFORGE_LOCAL_SRC to the clipforge checkout}"
+    cmake -S "$src" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DCLIPFORGE_RECORDER_DIR="${CLIPFORGE_RECORDER_DIR:-$src/../src-audio-recorder}" \
+        -DCF_INSTALL_DATA_DIR=/opt/clipforge -DAPP_SHELL_STATE_HOME=.clipforge
+    cmake --build build --target clipforge clipforge-stub-engine clipforge_gui
+}
+
+package() {
+    local src="${CLIPFORGE_LOCAL_SRC}"
+    install -d "$pkgdir/opt/clipforge" "$pkgdir/usr/bin"
+    install -m755 build/clipforge-gui build/clipforge build/clipforge-stub-engine "$pkgdir/opt/clipforge/"
+    cp -r build/assets "$pkgdir/opt/clipforge/"
+    cp -r "$src/profiles" "$src/templates" "$pkgdir/opt/clipforge/"
+    ln -s /opt/clipforge/clipforge "$pkgdir/usr/bin/clipforge"
+    ln -s /opt/clipforge/clipforge-gui "$pkgdir/usr/bin/clipforge-gui"
+    install -Dm644 clipforge.desktop "$pkgdir/usr/share/applications/clipforge.desktop"
+}

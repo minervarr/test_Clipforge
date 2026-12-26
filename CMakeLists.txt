@@ -2,7 +2,7 @@
 # The program lives in a SIBLING repository (src_Clipforge); the documentation in another sibling
 # (doc_Clipforge). Nothing is nested; override the paths with the cache variables.
 #
-#   git -C ../src_Clipforge submodule update --init        (src_VkCanvasLbLaw, src_VulkanFontEngine; GUI only)
+#   git -C ../src_Clipforge submodule update --init        (src_VkCanvasLbLaw, --recursive for its src_VulkanFontEngine; GUI only)
 #   cmake -S test_Clipforge -B build -G Ninja && cmake --build build && ctest --test-dir build
 #   (add -DCLIPFORGE_RECORDER_DIR=/path/to/src_AudioRecorder to also build the built-in engine and the GUI)
 cmake_minimum_required(VERSION 3.22)

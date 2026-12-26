@@ -20,14 +20,14 @@ build() {
     cmake -S "${CLIPFORGE_TEST_DIR:-$src/../test_Clipforge}" -B build -DCF_SRC_DIR="$src" -G Ninja -DCMAKE_BUILD_TYPE=Release \
         -DCLIPFORGE_RECORDER_DIR="${CLIPFORGE_RECORDER_DIR:-$src/../src_AudioRecorder}" \
         -DCF_INSTALL_DATA_DIR=/opt/clipforge -DAPP_SHELL_STATE_HOME=.clipforge
-    cmake --build build --target clipforge clipforge-stub-engine clipforge_gui
+    cmake --build build --target clipforge clipforge_stub_engine clipforge_gui
 }
 
 package() {
     local src="${CLIPFORGE_LOCAL_SRC}"
     install -d "$pkgdir/opt/clipforge" "$pkgdir/usr/bin"
-    install -m755 build/clipforge-gui build/clipforge build/clipforge-stub-engine "$pkgdir/opt/clipforge/"
-    cp -r build/assets "$pkgdir/opt/clipforge/"
+    install -m755 build/program/clipforge-gui build/clipforge build/clipforge-stub-engine "$pkgdir/opt/clipforge/"
+    cp -r build/program/assets "$pkgdir/opt/clipforge/"
     cp -r "$src/profiles" "$src/templates" "$pkgdir/opt/clipforge/"
     ln -s /opt/clipforge/clipforge "$pkgdir/usr/bin/clipforge"
     ln -s /opt/clipforge/clipforge-gui "$pkgdir/usr/bin/clipforge-gui"

@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Clipforge
-Comment=Organize, record and curate multi-take audio clips
-Exec=/opt/clipforge/clipforge-gui
-Icon=audio-input-microphone
-Categories=AudioVideo;Audio;Recorder;
-StartupWMClass=clipforge
